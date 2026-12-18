@@ -1244,11 +1244,14 @@ def test_openapi_schema():
                             },
                         },
                     }
-                },
-            },
+                }, '/greet/{name}': {'get': {'summary': 'Get Greeting', 'operationId': 'get_greeting_greet__name__get', 'parameters': [{'name': 'name', 'in': 'path', 'required': True, 'schema': {'type': 'string', 'title': 'Name'}}], 'responses': {'200': {'description': 'Successful Response', 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/GreetingResponse'}}}}, '422': {'description': 'Validation Error', 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/HTTPValidationError'}}}}}}}},
             "components": {
-                "schemas": {
-                    "ValidationError": {
+                "schemas": {'GreetingResponse': {'properties': {'message': {'type': 'string', 'title': 'Message'}}, 'type': 'object', 'required': ['message'], 'title': 'GreetingResponse', 'description': """\
+Response model for the greeting endpoint.
+
+Attributes:
+    message: The greeting message to return to the client.\
+"""}, "ValidationError": {
                         "title": "ValidationError",
                         "required": ["loc", "msg", "type"],
                         "type": "object",

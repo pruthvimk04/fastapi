@@ -1,6 +1,7 @@
 import http
 
-from fastapi import FastAPI, Path, Query
+from fastapi import Depends, FastAPI, Path, Query
+from fastapi.schemas import GreetingResponse
 
 external_docs = {
     "description": "External API documentation.",
@@ -206,3 +207,12 @@ def get_query_list(device_ids: list[int] = Query()) -> list[int]:
 @app.get("/query/list-default")
 def get_query_list_default(device_ids: list[int] = Query(default=[])) -> list[int]:
     return device_ids
+
+
+def get_message(name: str = Path(...)) -> str:
+    return f"Hello, {name}!"
+
+
+@app.get("/greet/{name}", response_model=GreetingResponse)
+def get_greeting(name: str, message: str = Depends(get_message)):
+    return {"message": message}
